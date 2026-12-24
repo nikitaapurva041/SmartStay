@@ -3,6 +3,7 @@ from fastapi import FastAPI
 
 from backend.app.routers import auth
 from backend.app.routers import properties
+from backend.app.routers import rooms
 
 app = FastAPI(
     title="SmartStay API",
@@ -22,3 +23,4 @@ def health():
     return {"status": "healthy"}
 
 app.include_router(properties.router, prefix="/properties", tags=["Properties"])
+app.include_router(rooms.router, prefix="/rooms", tags=["Rooms"])
