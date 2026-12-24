@@ -1,5 +1,6 @@
 
 from typing import Literal
+from datetime import datetime
 from pydantic import BaseModel, EmailStr, Field, ConfigDict
 
 
@@ -109,3 +110,22 @@ class RoomResponse(BaseModel):
     status: str
 
     model_config = ConfigDict(from_attributes=True)
+
+
+# Booking Schemas
+
+class GuestCreate(BaseModel):
+    full_name: str = Field(min_length=2, max_length=150)
+    email: EmailStr | None = None
+    phone: str = Field(min_length=10, max_length=20)
+
+
+class GuestResponse(BaseModel):
+    id: str
+    organization_id: str
+    full_name: str
+    email: str | None
+    phone: str
+    created_at: datetime
+
+    model_config = {"from_attributes": True}
