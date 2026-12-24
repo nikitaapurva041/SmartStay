@@ -1,6 +1,12 @@
-
 from backend.app.database import Base, engine
-from backend.app.models import Organization, User, Property, Room
+from backend.app.models import (
+    Organization,
+    User,
+    Property,
+    Room,
+    Guest,
+    Booking
+)
 
 print("Creating SmartStay database tables...")
 
