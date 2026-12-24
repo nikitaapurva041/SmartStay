@@ -71,3 +71,41 @@ class PropertyResponse(BaseModel):
     country: str
 
     model_config = {"from_attributes": True}
+    
+RoomStatus = Literal[
+    "AVAILABLE",
+    "OCCUPIED",
+    "CLEANING",
+    "MAINTENANCE"
+]
+
+
+class RoomCreate(BaseModel):
+    property_id: str
+    room_number: str = Field(min_length=1, max_length=20)
+    room_type: str = Field(min_length=2, max_length=50)
+    capacity: int = Field(ge=1)
+    price_per_night: float = Field(gt=0)
+
+
+class RoomUpdate(BaseModel):
+    room_number: str = Field(min_length=1, max_length=20)
+    room_type: str = Field(min_length=2, max_length=50)
+    capacity: int = Field(ge=1)
+    price_per_night: float = Field(gt=0)
+
+
+class RoomStatusUpdate(BaseModel):
+    status: RoomStatus
+
+
+class RoomResponse(BaseModel):
+    id: str
+    property_id: str
+    room_number: str
+    room_type: str
+    capacity: int
+    price_per_night: float
+    status: str
+
+    model_config = ConfigDict(from_attributes=True)
