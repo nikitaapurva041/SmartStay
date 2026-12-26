@@ -173,3 +173,40 @@ def update_room_status(
     db.refresh(room)
 
     return room
+
+
+# Complete housekeeping after room cleaning
+@router.patch("/{room_id}/housekeeping")
+def complete_housekeeping(
+    room_id: str,
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user)
+):
+    room = db.query(Room).join(Property).filter(
+        Room.id == room_id,
+        Property.organization_id == current_user.organization_id
+    ).first()
+
+    if not room:
+        raise HTTPException(
+            status_code=404,
+            detail="Room not found"
+        )
+
+    if room.status != "CLEANING":
+        raise HTTPException(
+            status_code=400,
+            detail=f"Room cannot be marked as clean. Current status: {room.status}"
+        )
+
+    room.status = "AVAILABLE"
+
+    db.commit()
+    db.refresh(room)
+
+    return {
+        "message": "Housekeeping completed successfully",
+        "room_id": room.id,
+        "room_number": room.room_number,
+        "status": room.status
+    }

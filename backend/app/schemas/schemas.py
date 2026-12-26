@@ -157,6 +157,7 @@ class BookingStatusUpdate(BaseModel):
     status: BookingStatus
 
 
+
 class BookingResponse(BaseModel):
     id: str
     booking_reference: str
@@ -164,13 +165,14 @@ class BookingResponse(BaseModel):
     property_id: str
     room_id: str
     guest_id: str
-
     check_in: date
     check_out: date
-
+    actual_check_in: datetime | None = None
+    actual_check_out: datetime | None = None
     number_of_guests: int
     total_amount: float
     status: str
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
+
