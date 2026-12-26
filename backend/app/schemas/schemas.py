@@ -1,6 +1,6 @@
 
 from typing import Literal
-from datetime import datetime
+from datetime import date, datetime
 from pydantic import BaseModel, EmailStr, Field, ConfigDict
 
 
@@ -129,3 +129,48 @@ class GuestResponse(BaseModel):
     created_at: datetime
 
     model_config = {"from_attributes": True}
+
+
+# Booking Management Schemas
+
+BookingStatus = Literal[
+    "PENDING",
+    "CONFIRMED",
+    "CHECKED_IN",
+    "CHECKED_OUT",
+    "CANCELLED"
+]
+
+
+class BookingCreate(BaseModel):
+    property_id: str
+    room_id: str
+    guest_id: str
+
+    check_in: date
+    check_out: date
+
+    number_of_guests: int = Field(ge=1)
+
+
+class BookingStatusUpdate(BaseModel):
+    status: BookingStatus
+
+
+class BookingResponse(BaseModel):
+    id: str
+    booking_reference: str
+    organization_id: str
+    property_id: str
+    room_id: str
+    guest_id: str
+
+    check_in: date
+    check_out: date
+
+    number_of_guests: int
+    total_amount: float
+    status: str
+    created_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)

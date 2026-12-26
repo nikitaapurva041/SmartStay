@@ -149,6 +149,15 @@ class Booking(Base):
     check_in: Mapped[date] = mapped_column(Date, nullable=False)
     check_out: Mapped[date] = mapped_column(Date, nullable=False)
 
+    actual_check_in: Mapped[datetime | None] = mapped_column(
+    DateTime(timezone=True), nullable=True
+    )
+    
+    actual_check_out: Mapped[datetime | None] = mapped_column(
+    DateTime(timezone=True), nullable=True
+    )
+    
+
     number_of_guests: Mapped[int] = mapped_column(
         Integer, nullable=False, default=1
     )
